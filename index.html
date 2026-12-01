@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -160,7 +161,7 @@
             min-height: 20px;
         }
 
-        /* MAIN APP LAYOUT */
+        /* MAIN APP LAYOUT (Scrapbook Editorial Inspired Structure matching Reference Layout) */
         #app-container {
             display: flex;
             flex-direction: column;
@@ -232,7 +233,7 @@
         .nav-item.active { color: var(--midnight-blue); font-weight: 700; }
 
         .view-section {
-            padding: 20px;
+            padding: 16px;
             animation: fadeIn 0.4s ease;
         }
 
@@ -241,106 +242,107 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .hero-banner {
-            background: linear-gradient(135deg, var(--midnight-blue), var(--denim-blue));
-            color: var(--vintage-cream);
-            padding: 30px 20px;
-            border-radius: 16px;
-            text-align: center;
-            margin-bottom: 24px;
-            box-shadow: 0 10px 25px rgba(20, 45, 80, 0.2);
+        /* Scrapbook Editorial Grid Container (Reflected Layout from Image 4 Structure) */
+        .scrap-grid-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
         }
 
-        .hero-banner h1 { font-size: 1.8rem; margin-bottom: 8px; }
-        .hero-banner p { font-size: 0.9rem; opacity: 0.9; margin-bottom: 16px; }
-
-        .countdown-box {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            background: rgba(255,255,255,0.1);
-            padding: 12px;
-            border-radius: 12px;
-            backdrop-filter: blur(5px);
-        }
-
-        .count-item { display: flex; flex-direction: column; align-items: center; min-width: 45px; }
-        .count-num { font-size: 1.2rem; font-weight: 700; }
-        .count-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.8; }
-
-        .scrap-card {
+        .scrap-row-card {
             background: #fff;
-            padding: 16px;
             border-radius: 12px;
+            padding: 14px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            margin-bottom: 16px;
             border: 1px solid rgba(66, 107, 155, 0.15);
             position: relative;
         }
 
-        .scrap-card::after {
-            content: "";
-            position: absolute;
-            top: -8px; left: 50%;
-            transform: translateX(-50%);
-            width: 40px; height: 14px;
-            background: rgba(197, 216, 240, 0.5);
-            border-radius: 2px;
+        /* Hero / Header Section Style matching Ref Card 1 */
+        .hero-scrap {
+            background: linear-gradient(135deg, var(--midnight-blue), var(--denim-blue));
+            color: var(--vintage-cream);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(20, 45, 80, 0.2);
         }
 
+        .hero-scrap h1 { font-size: 1.5rem; margin-bottom: 6px; }
+        .hero-scrap p { font-size: 0.85rem; opacity: 0.9; margin-bottom: 12px; }
+
+        .countdown-box {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.1);
+            padding: 8px;
+            border-radius: 8px;
+            backdrop-filter: blur(5px);
+        }
+
+        .count-item { display: flex; flex-direction: column; align-items: center; min-width: 40px; }
+        .count-num { font-size: 1.1rem; font-weight: 700; }
+        .count-label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.8; }
+
+        /* Polaroid Grid matching Ref Card Layouts */
         .polaroid-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
         }
 
         .polaroid-item {
             background: #fff;
-            padding: 10px 10px 25px 10px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            padding: 6px 6px 16px 6px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border: 1px solid #eee;
             transform: rotate(-1deg);
         }
         .polaroid-item:nth-child(even) { transform: rotate(2deg); }
 
         .polaroid-img {
             width: 100%;
-            height: 140px;
+            height: 90px;
             object-fit: cover;
             background: var(--powder-blue);
-            border-radius: 4px;
-            margin-bottom: 8px;
+            border-radius: 2px;
+            margin-bottom: 4px;
         }
 
         .polaroid-caption {
             font-family: 'Caveat', cursive;
-            font-size: 1.1rem;
+            font-size: 0.85rem;
             color: var(--midnight-blue);
             text-align: center;
+            line-height: 1.1;
         }
 
-        .music-player-card {
+        /* Vinyl Music Card matching Ref Card */
+        .music-scrap-card {
             background: linear-gradient(135deg, #1f3b64, #142D50);
             color: var(--vintage-cream);
-            border-radius: 16px;
-            padding: 20px;
+            border-radius: 12px;
+            padding: 16px;
             display: flex;
-            flex-direction: column;
             align-items: center;
-            box-shadow: 0 10px 25px rgba(20, 45, 80, 0.25);
+            gap: 16px;
+            box-shadow: 0 6px 20px rgba(20, 45, 80, 0.2);
         }
 
         .vinyl-disc {
-            width: 120px; height: 120px;
+            width: 70px; height: 70px;
             border-radius: 50%;
             background: #111;
-            border: 8px dashed #333;
+            border: 4px dashed #333;
             display: flex;
             align-items: center;
             justify-content: center;
-            position: relative;
-            margin-bottom: 16px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-            animation: spin 10s linear infinite paused;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            animation: spin 8s linear infinite paused;
         }
 
         .vinyl-disc.playing { animation-play-state: running; }
@@ -351,7 +353,7 @@
         }
 
         .vinyl-center {
-            width: 40px; height: 40px;
+            width: 24px; height: 24px;
             border-radius: 50%;
             background: var(--powder-blue);
             border: 2px solid var(--midnight-blue);
@@ -360,20 +362,20 @@
         .control-btn {
             background: rgba(255,255,255,0.2);
             color: var(--vintage-cream);
-            width: 40px; height: 40px;
+            width: 36px; height: 36px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1rem;
+            font-size: 0.9rem;
             transition: var(--transition);
         }
 
         .admin-badge {
             background: var(--wine-red);
             color: white;
-            font-size: 0.65rem;
-            padding: 2px 8px;
+            font-size: 0.6rem;
+            padding: 2px 6px;
             border-radius: 4px;
             font-weight: 600;
             letter-spacing: 0.5px;
@@ -383,20 +385,20 @@
         .dashboard-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-bottom: 20px;
+            gap: 10px;
+            margin-bottom: 16px;
         }
 
         .stat-card {
             background: white;
-            padding: 16px;
-            border-radius: 12px;
+            padding: 14px;
+            border-radius: 10px;
             border: 1px solid var(--powder-blue);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.03);
         }
 
-        .stat-card h3 { font-size: 1.5rem; color: var(--midnight-blue); margin-bottom: 4px; }
-        .stat-card p { font-size: 0.8rem; color: var(--denim-blue); }
+        .stat-card h3 { font-size: 1.3rem; color: var(--midnight-blue); margin-bottom: 2px; }
+        .stat-card p { font-size: 0.75rem; color: var(--denim-blue); }
 
         .modal {
             position: fixed;
@@ -508,7 +510,7 @@
         let audioPlaying = false;
         let audioElement = null;
 
-        // Real-time Database State Cache
+        // Real-time Database State Cache with organized playlist and initial photo chat logs
         let appData = {
             letters: {
                 title: "Welcome to December, My Love",
@@ -516,11 +518,14 @@
             },
             incoming_letters: {},
             memories: {
-                1: { image_url: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500&auto=format&fit=crop&q=60", caption: "17 November — A New Beginning" },
-                2: { image_url: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=500&auto=format&fit=crop&q=60", caption: "Sweet moments with my honey" }
+                1: { image_url: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500&auto=format&fit=crop&q=60", caption: "moment yang aku suka" },
+                2: { image_url: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=500&auto=format&fit=crop&q=60", caption: "moment yang aku suka" },
+                3: { image_url: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=60", caption: "moment yang aku suka" }
             },
             songs: {
-                1: { title: "Favorite Part", artist: "Daniel Caesar ft. H.E.R.", audio_url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" }
+                1: { title: "Panasea", artist: "Panasea Official", audio_url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
+                2: { title: "Favorite Part", artist: "Daniel Caesar ft. H.E.R.", audio_url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" },
+                3: { title: "To the Moon and Back", artist: "Romantic Hours", audio_url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" }
             },
             reasons: {
                 1: { title: "1. Perhatian Kecilmu", detail: "Kamu selalu notice hal-hal kecil yang bikin aku merasa dihargai." },
@@ -528,7 +533,6 @@
             }
         };
 
-        // Listen for Realtime Updates from Firebase
         function initFirebaseSync() {
             db.ref('/').on('value', (snapshot) => {
                 const val = snapshot.val();
@@ -539,7 +543,6 @@
                     if (val.songs) appData.songs = val.songs;
                     if (val.reasons) appData.reasons = val.reasons;
                 }
-                // Refresh active view if user is logged in
                 if (currentUser) {
                     switchTab(currentTab);
                 }
@@ -644,32 +647,69 @@
             }
         }
 
-        // AZA VIEWS
+        // AZA VIEWS (Scrapbook Layout Structured Matching Image 4 Grid Layout)
         function renderAzaHome(container) {
+            let memoriesArr = Object.values(appData.memories || {});
+            const songsArr = Object.values(appData.songs || {});
+            const song = songsArr[0] || { title: "Panasea", artist: "Panasea Official", audio_url: "" };
+            const reasonsArr = Object.values(appData.reasons || {});
+            const letter = appData.letters || {};
+
             container.innerHTML = `
                 <div class="view-section">
-                    <div class="hero-banner">
-                        <span class="admin-badge" style="background:var(--powder-blue); color:var(--midnight-blue); margin-bottom:8px; display:inline-block;">Special Edition</span>
-                        <h1>December, With You</h1>
-                        <p>A Little World Made by Ian, Dedicated to Aza.</p>
-                        <div class="countdown-box" id="countdown">
-                            <div class="count-item"><span class="count-num" id="cd-days">--</span><span class="count-label">Hari</span></div>
-                            <div class="count-item"><span class="count-num" id="cd-hours">--</span><span class="count-label">Jam</span></div>
-                            <div class="count-item"><span class="count-num" id="cd-mins">--</span><span class="count-label">Menit</span></div>
-                            <div class="count-item"><span class="count-num" id="cd-secs">--</span><span class="count-label">Detik</span></div>
+                    <div class="scrap-grid-container">
+                        <!-- Row 1: Hero Banner & Countdown -->
+                        <div class="hero-scrap">
+                            <span class="admin-badge" style="background:var(--powder-blue); color:var(--midnight-blue); margin-bottom:6px; display:inline-block;">December Edition</span>
+                            <h1>December, With You</h1>
+                            <p>A Little World Made by Ian, Dedicated to Aza.</p>
+                            <div class="countdown-box" id="countdown">
+                                <div class="count-item"><span class="count-num" id="cd-days">--</span><span class="count-label">Hari</span></div>
+                                <div class="count-item"><span class="count-num" id="cd-hours">--</span><span class="count-label">Jam</span></div>
+                                <div class="count-item"><span class="count-num" id="cd-mins">--</span><span class="count-label">Menit</span></div>
+                                <div class="count-item"><span class="count-num" id="cd-secs">--</span><span class="count-label">Detik</span></div>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="scrap-card">
-                        <h3 class="editorial" style="color:var(--midnight-blue); margin-bottom:8px;"><i class="fa-solid fa-quote-left" style="color:var(--denim-blue);"></i> Catatan Hari Ini</h3>
-                        <p class="handwritten" style="font-size:1.3rem; color:var(--text-dark);">"December may be a new chapter, but you're still my favorite part of every story."</p>
-                        <p style="font-size:0.8rem; text-align:right; margin-top:8px; color:var(--denim-blue);">— Ian for my honey bunny sweetie Aza</p>
-                    </div>
+                        <!-- Row 2: First Photo Preview (Every I Love You Chatted Everyday) -->
+                        <div class="scrap-row-card">
+                            <h3 class="editorial" style="font-size:0.95rem; color:var(--midnight-blue); margin-bottom:8px;"><i class="fa-solid fa-heart" style="color:var(--wine-red);"></i> i love you every day, every hour...</h3>
+                            <div class="polaroid-grid">
+                                ${memoriesArr.slice(0, 3).map(m => `
+                                    <div class="polaroid-item">
+                                        <img src="${m.image_url}" class="polaroid-img" alt="Memory">
+                                        <div class="polaroid-caption">${m.caption}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
 
-                    <div class="scrap-card">
-                        <h3 style="font-size:1rem; color:var(--midnight-blue); margin-bottom:8px;"><i class="fa-solid fa-calendar-days"></i> Our Timeline</h3>
-                        <p style="font-size:0.85rem; color:var(--text-dark); margin-bottom:6px;"><b>17 November 2026:</b> The Day We Met.</p>
-                        <p style="font-size:0.85rem; color:var(--text-dark);"><b>1 Desember 2026:</b> A New Chapter Begins.</p>
+                        <!-- Row 3: Letter Snippet & Music Vinyl Player -->
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <div class="scrap-row-card" style="padding: 12px; display:flex; flex-direction:column; justify-content:center;">
+                                <h3 class="editorial" style="font-size:0.9rem; color:var(--midnight-blue); margin-bottom:4px;">A Letter to You</h3>
+                                <p style="font-size:0.75rem; color:var(--text-dark); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;">${letter.body || ''}</p>
+                            </div>
+                            <div class="music-scrap-card" style="padding: 12px; flex-direction: column; text-align: center;">
+                                <div class="vinyl-disc" id="vinyl" style="width: 55px; height: 55px;">
+                                    <div class="vinyl-center" style="width: 18px; height: 18px;"></div>
+                                </div>
+                                <div style="width: 100%;">
+                                    <h4 class="editorial" style="font-size:0.8rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${song.title}</h4>
+                                    <button class="control-btn" onclick="togglePlay('${song.audio_url}')" style="margin: 6px auto 0 auto; width: 30px; height: 30px; font-size: 0.75rem;">
+                                        <i class="fa-solid fa-play" id="play-icon"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 4: Ten Reasons Preview -->
+                        <div class="scrap-row-card">
+                            <h3 style="font-size:0.9rem; color:var(--midnight-blue); margin-bottom:6px;"><i class="fa-solid fa-star" style="color:var(--denim-blue);"></i> 10 Reasons Why I Love You</h3>
+                            <div>
+                                ${reasonsArr.slice(0, 2).map(r => `<p style="font-size:0.8rem; margin-bottom:4px;"><b>${r.title}:</b> ${r.detail}</p>`).join('')}
+                            </div>
+                        </div>
                     </div>
                 </div>
             `;
@@ -694,9 +734,9 @@
             const letter = appData.letters || { title: "Surat untuk Aza", body: "Belum ada surat." };
             container.innerHTML = `
                 <div class="view-section">
-                    <div class="scrap-card" style="background:#FFFDF9; border: 2px dashed var(--denim-blue); padding: 24px;">
-                        <h2 class="editorial" style="color:var(--midnight-blue); margin-bottom:16px; font-size:1.4rem;">${letter.title}</h2>
-                        <div class="handwritten" style="font-size:1.35rem; line-height:1.6; color:var(--text-dark); white-space: pre-line;">${letter.body}</div>
+                    <div class="scrap-row-card" style="background:#FFFDF9; border: 2px dashed var(--denim-blue); padding: 20px;">
+                        <h2 class="editorial" style="color:var(--midnight-blue); margin-bottom:12px; font-size:1.3rem;">${letter.title}</h2>
+                        <div class="handwritten" style="font-size:1.3rem; line-height:1.6; color:var(--text-dark); white-space: pre-line;">${letter.body}</div>
                     </div>
                 </div>
             `;
@@ -704,11 +744,11 @@
 
         function renderAzaMemories(container) {
             let memoriesArr = Object.values(appData.memories || {});
-            let html = `<div class="view-section"><h2 class="editorial" style="color:var(--midnight-blue); margin-bottom:16px;">Our Little Memories</h2><div class="polaroid-grid">`;
+            let html = `<div class="view-section"><h2 class="editorial" style="color:var(--midnight-blue); margin-bottom:16px;">Our Little Memories</h2><div class="polaroid-grid" style="grid-template-columns: repeat(2, 1fr);">`;
             memoriesArr.forEach(mem => {
                 html += `
                     <div class="polaroid-item">
-                        <img src="${mem.image_url}" class="polaroid-img" alt="Memory">
+                        <img src="${mem.image_url}" class="polaroid-img" style="height: 130px;" alt="Memory">
                         <div class="polaroid-caption">${mem.caption}</div>
                     </div>
                 `;
@@ -719,18 +759,18 @@
 
         function renderAzaMusic(container) {
             const songsArr = Object.values(appData.songs || {});
-            const song = songsArr[0] || { title: "Favorite Part", artist: "Daniel Caesar", audio_url: "" };
+            const song = songsArr[0] || { title: "Panasea", artist: "Panasea Official", audio_url: "" };
             container.innerHTML = `
                 <div class="view-section">
-                    <div class="music-player-card">
-                        <div class="vinyl-disc" id="vinyl">
-                            <div class="vinyl-center"></div>
+                    <div class="music-scrap-card" style="flex-direction: column; text-align: center; padding: 30px;">
+                        <div class="vinyl-disc" id="vinyl" style="width: 110px; height: 110px; margin-bottom: 12px;">
+                            <div class="vinyl-center" style="width: 35px; height: 35px;"></div>
                         </div>
-                        <h3 class="editorial" style="margin-bottom:4px;">${song.title}</h3>
+                        <h3 class="editorial" style="margin-bottom:4px; font-size:1.2rem;">${song.title}</h3>
                         <p style="font-size:0.85rem; opacity:0.8; margin-bottom:16px;">${song.artist}</p>
                         
                         <div class="player-controls">
-                            <button class="control-btn" onclick="togglePlay('${song.audio_url}')">
+                            <button class="control-btn" onclick="togglePlay('${song.audio_url}')" style="width: 45px; height: 45px; font-size: 1.1rem;">
                                 <i class="fa-solid fa-play" id="play-icon"></i>
                             </button>
                         </div>
@@ -766,23 +806,23 @@
                 <div class="view-section">
                     <h2 class="editorial" style="color:var(--midnight-blue); margin-bottom:16px;">Special Corner</h2>
                     
-                    <div class="scrap-card" style="margin-bottom:16px;">
-                        <h3 style="font-size:1rem; color:var(--midnight-blue); margin-bottom:8px;"><i class="fa-solid fa-heart" style="color:var(--wine-red);"></i> Ten Little Reasons</h3>
+                    <div class="scrap-row-card" style="margin-bottom:16px;">
+                        <h3 style="font-size:0.95rem; color:var(--midnight-blue); margin-bottom:8px;"><i class="fa-solid fa-heart" style="color:var(--wine-red);"></i> Ten Little Reasons</h3>
                         <div>
-                            ${reasonsArr.map(r => `<p style="font-size:0.9rem; margin-bottom:6px;"><b>${r.title}:</b> ${r.detail}</p>`).join('')}
+                            ${reasonsArr.map(r => `<p style="font-size:0.85rem; margin-bottom:6px;"><b>${r.title}:</b> ${r.detail}</p>`).join('')}
                         </div>
                     </div>
 
-                    <div class="scrap-card">
-                        <h3 style="font-size:1rem; color:var(--midnight-blue); margin-bottom:12px;"><i class="fa-solid fa-paper-plane"></i> Kirim Surat ke Ian</h3>
+                    <div class="scrap-row-card">
+                        <h3 style="font-size:0.95rem; color:var(--midnight-blue); margin-bottom:10px;"><i class="fa-solid fa-paper-plane"></i> Kirim Surat ke Ian</h3>
                         <form onsubmit="sendLetterToIan(event)">
-                            <div class="form-group" style="margin-bottom:10px;">
+                            <div class="form-group" style="margin-bottom:8px;">
                                 <input type="text" id="in-subject" placeholder="Subjek surat..." required>
                             </div>
-                            <div class="form-group" style="margin-bottom:10px;">
+                            <div class="form-group" style="margin-bottom:8px;">
                                 <textarea id="in-body" rows="3" placeholder="Tulis pesan untuk Ian..." required></textarea>
                             </div>
-                            <button type="submit" class="btn-primary w-full" style="font-size:0.9rem; padding:10px;">Kirim ke Ian</button>
+                            <button type="submit" class="btn-primary w-full" style="font-size:0.85rem; padding:10px;">Kirim ke Ian</button>
                         </form>
                     </div>
                 </div>
@@ -835,9 +875,9 @@
                         </div>
                     </div>
 
-                    <div class="scrap-card">
-                        <h3 style="font-size:1rem; color:var(--midnight-blue); margin-bottom:8px;"><i class="fa-solid fa-circle-info"></i> Info Developer</h3>
-                        <p style="font-size:0.85rem; color:var(--text-dark);">Terhubung langsung dengan Firebase Realtime Database. Perubahan data akan tersinkronisasi otomatis.</p>
+                    <div class="scrap-row-card">
+                        <h3 style="font-size:0.95rem; color:var(--midnight-blue); margin-bottom:6px;"><i class="fa-solid fa-circle-info"></i> Info Developer</h3>
+                        <p style="font-size:0.8rem; color:var(--text-dark);">Terhubung langsung dengan Firebase Realtime Database. Perubahan data akan tersinkronisasi otomatis.</p>
                     </div>
                 </div>
             `;
@@ -848,7 +888,7 @@
             container.innerHTML = `
                 <div class="view-section">
                     <h2 class="editorial" style="color:var(--midnight-blue); margin-bottom:16px;">Manage Main Letter</h2>
-                    <div class="scrap-card">
+                    <div class="scrap-row-card">
                         <form onsubmit="saveMainLetter(event)">
                             <div class="form-group">
                                 <label>Judul Surat</label>
@@ -880,18 +920,18 @@
             container.innerHTML = `
                 <div class="view-section">
                     <h2 class="editorial" style="color:var(--midnight-blue); margin-bottom:16px;">Manage Memories</h2>
-                    <div class="scrap-card" style="margin-bottom:16px;">
-                        <h3 style="font-size:0.95rem; margin-bottom:8px;">Tambah Foto Baru</h3>
+                    <div class="scrap-row-card" style="margin-bottom:14px;">
+                        <h3 style="font-size:0.9rem; margin-bottom:8px;">Tambah Foto Baru</h3>
                         <form onsubmit="addMemory(event)">
                             <div class="form-group" style="margin-bottom:8px;"><input type="text" id="mem-url" placeholder="URL Foto (Unsplash/Link)" required></div>
-                            <div class="form-group" style="margin-bottom:8px;"><input type="text" id="mem-caption" placeholder="Caption Foto..." required></div>
+                            <div class="form-group" style="margin-bottom:8px;"><input type="text" id="mem-caption" value="moment yang aku suka" placeholder="Caption Foto..." required></div>
                             <button type="submit" class="btn-primary w-full" style="font-size:0.85rem; padding:8px;">Tambah Foto</button>
                         </form>
                     </div>
                     <div id="ian-mem-list">
                         ${Object.entries(memoriesObj).map(([key, m]) => `
-                            <div class="scrap-card" style="display:flex; justify-content:space-between; align-items:center; padding:10px;">
-                                <span style="font-size:0.85rem;">${m.caption}</span>
+                            <div class="scrap-row-card" style="display:flex; justify-content:space-between; align-items:center; padding:10px; margin-bottom:8px;">
+                                <span style="font-size:0.8rem;">${m.caption}</span>
                                 <button onclick="deleteMemory('${key}')" style="color:var(--wine-red);"><i class="fa-solid fa-trash"></i></button>
                             </div>
                         `).join('')}
@@ -925,11 +965,11 @@
                     <div id="inbox-list">
                         ${inboxArr.length === 0 ? '<p style="font-size:0.85rem; color:var(--denim-blue);">Belum ada surat masuk dari Aza.</p>' : 
                             inboxArr.map(([key, l]) => `
-                                <div class="scrap-card" style="margin-bottom:12px;">
-                                    <h3 style="font-size:1rem; color:var(--midnight-blue);">${l.subject}</h3>
-                                    <p style="font-size:0.8rem; color:var(--denim-blue); margin-bottom:8px;">${l.created_at}</p>
-                                    <p style="font-size:0.9rem; white-space:pre-line; margin-bottom:10px;">${l.body}</p>
-                                    <button onclick="deleteInbox('${key}')" style="font-size:0.8rem; color:var(--wine-red);"><i class="fa-solid fa-trash"></i> Hapus Surat</button>
+                                <div class="scrap-row-card" style="margin-bottom:12px;">
+                                    <h3 style="font-size:0.95rem; color:var(--midnight-blue);">${l.subject}</h3>
+                                    <p style="font-size:0.75rem; color:var(--denim-blue); margin-bottom:6px;">${l.created_at}</p>
+                                    <p style="font-size:0.85rem; white-space:pre-line; margin-bottom:8px;">${l.body}</p>
+                                    <button onclick="deleteInbox('${key}')" style="font-size:0.75rem; color:var(--wine-red);"><i class="fa-solid fa-trash"></i> Hapus Surat</button>
                                 </div>
                             `).join('')
                         }
@@ -946,8 +986,8 @@
             container.innerHTML = `
                 <div class="view-section">
                     <h2 class="editorial" style="color:var(--midnight-blue); margin-bottom:16px;">Pengaturan Lainnya</h2>
-                    <div class="scrap-card">
-                        <p style="font-size:0.9rem; margin-bottom:12px;">Akun: <b>Ian (debugK.id)</b></p>
+                    <div class="scrap-row-card">
+                        <p style="font-size:0.85rem; margin-bottom:10px;">Akun: <b>Ian (debugK.id)</b></p>
                         <button onclick="logout()" class="btn-primary w-full" style="background:var(--wine-red);">Keluar Akun</button>
                     </div>
                 </div>
