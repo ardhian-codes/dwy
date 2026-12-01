@@ -201,19 +201,21 @@ const tenReasonsData=[
 {id:9,title:"Sederhana",detail:"Aku nggak selalu butuh sesuatu yang besar untuk merasa bahagia. Terkadang, cukup dengan ngobrol sama kamu, bertukar cerita, main game bareng atau sekadar tau kalau bahwa kamu ada."},
 {id:10,title:"Aza",detail:"Pada akhirnya, alasan paling sederhana sekaligus paling berarti adalah kamu. Bukan karena kamu harus menjadi seseorang yang sempurna, tapi karena kamu adalah Gantaza. Dan aku suka kamu sebagai dirimu sendiri."}];
 
-/* Taruh file ini di folder assets/ (sejajar index.html) */
+/* Taruh file foto di folder assets/ dengan nama foto1.jpg, foto2.jpg, foto3.jpg, foto4.jpg */
 const BASE_PHOTOS=[
 {image_url:'foto1.jpg',caption:'i love you, setiap hari'},
 {image_url:'foto2.jpg'},
-{image_url:'foto3.jpg'}];
+{image_url:'foto3.jpg'},
+{image_url:'foto4.jpg'}];
+
+/* Taruh file lagu di folder assets/ */
 const SONGS=[
-{t:'Panasea',a:'rumahsakit',f:'assets/rumahsakit_-_Panasea.mp3'},
+{t:'Panasea',a:'rumahsakit',f:'assets/rumahsakit - Panasea.mp3'},
 {t:'Kita ke Sana',a:'Hindia',f:'assets/hindia-kita-ke-sana.mp3'},
-{t:'Setengah Lima',a:'Sore',f:'assets/Sore_-_Setengah_Lima.mp3'},
-{t:'Kekal',a:'Nadin Amizah',f:'assets/y2mate_com_-_Nadin_Amizah__Kekal_Official_Lyric_Video.mp3'}];
+{t:'Setengah Lima',a:'Sore',f:'assets/Sore - Setengah Lima.mp3'}];
 
 let appData={
-letters:{title:"Welcome to December, My Love",body:"hai, my honey bunny sweetie Aza!\n\nwelcome to december, sayang. tau nggak? rasanya lucu juga kalau dipikir-pikir, kita baru kenal tanggal 17 november kemarin, tapi sekarang aku udah punya banyak hal kecil tentang kamu yang bikin aku seneng sendiri.\n\naku suka cara kamu perhatian, cara kamu menyayangi aku, dan cara kamu selalu berusaha mengerti. kamu tuh kadang lucu banget, sampai aku suka bingung sendiri harus bereaksi gimana karena gemesnya kebangetan.\n\naku nggak tau akan ada berapa banyak cerita yang bakal kita punya setelah ini. tapi aku berharap desember jadi awal dari banyak hal baik buat kita.\n\nand hey, thank you for being here, Aza. i hope we get to make many more little memories together."},
+letters:{title:"Welcome to December, My Love",body:"hai, my honey bunny sweetie Aza!\n\nwelcome to december, sayang. tau nggak? rasanya lucu juga kalau dipikir-pikir, kita baru kenal tanggal 17 november kemarin, tapi sekarang aku udah punya banyak hal kecil tentang kamu yang bikin aku seneng sendiri.\n\naku suka cara kamu perhatian, cara kamu menyayangi orang, dan cara kamu selalu berusaha mengerti. kamu tuh kadang lucu banget, sampai Aku suka bingung sendiri harus bereaksi gimana karena gemesnya kebangetan.\n\naku nggak tau akan ada berapa banyak cerita yang bakal kita punya setelah ini. tapi aku berharap desember jadi awal dari banyak hal baik buat kita.\n\nand hey, thank you for being here, Aza. i hope we get to make many more little memories together."},
 incoming_letters:{},memories:{},opened_envelopes:{}};
 
 const photos=()=>BASE_PHOTOS.concat(Object.values(appData.memories||{}).filter(m=>m&&m.image_url));
@@ -267,7 +269,7 @@ function slideHero(){const p=photos();return `
 <path d="${HP}" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/>
 <path d="${HP}" fill="none" stroke="#C5D8F0" stroke-width="11" stroke-dasharray="0.1 3.2" stroke-linecap="round"/>
 <path d="${HP}" fill="url(#hg)"/><image href="${p[1%p.length].image_url}" width="100" height="90" preserveAspectRatio="xMidYMid slice" clip-path="url(#hc)"/></svg>
-<div class="mini m1">${ph(2)}</div><div class="mini m2">${ph(0)}</div>
+<div class="mini m1">${ph(2)}</div><div class="mini m2">${ph(3)}</div>
 <span class="script our">our December</span><span class="script hap">Happy December</span>
 </div><div class="badge">17<small>Nov</small></div></div>`}
 
@@ -379,8 +381,8 @@ c.innerHTML=`<div class="view-section"><h2 class="sec-title">Surat utama</h2><di
 function saveMainLetter(e){e.preventDefault();db&&db.ref('letters').set({title:document.getElementById('edit-letter-title').value,body:document.getElementById('edit-letter-body').value}).then(()=>alert("Surat utama berhasil diperbarui!"))}
 function renderIanMemories(c){
 c.innerHTML=`<div class="view-section"><h2 class="sec-title">Tambah foto</h2><div class="card">
-<p style="font-size:.78rem;color:var(--denim-blue);margin-bottom:10px">Isi path file di folder assets, contoh: assets/foto4.jpg</p>
-<form onsubmit="addMemory(event)"><div class="form-group" style="margin-bottom:8px"><input type="text" id="mem-url" placeholder="assets/foto4.jpg" required></div>
+<p style="font-size:.78rem;color:var(--denim-blue);margin-bottom:10px">Isi path file di folder assets, contoh: assets/foto5.jpg</p>
+<form onsubmit="addMemory(event)"><div class="form-group" style="margin-bottom:8px"><input type="text" id="mem-url" placeholder="assets/foto5.jpg" required></div>
 <div class="form-group" style="margin-bottom:10px"><input type="text" id="mem-caption" value="moment yang aku suka" required></div>
 <button type="submit" class="btn-primary w-full">Simpan foto</button></form></div></div>`}
 function addMemory(e){e.preventDefault();db&&db.ref('memories').push({image_url:document.getElementById('mem-url').value,caption:document.getElementById('mem-caption').value}).then(()=>{alert("Foto berhasil disimpan!");e.target.reset()})}
