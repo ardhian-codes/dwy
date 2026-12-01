@@ -203,9 +203,9 @@ const tenReasonsData=[
 
 /* Taruh file ini di folder assets/ (sejajar index.html) */
 const BASE_PHOTOS=[
-{image_url:'assets/Screenshot_20261201_163659_Telegram.jpg',caption:'i love you, setiap hari'},
-{image_url:'assets/IMG_20261128_150551_447.jpg',caption:'moment yang aku suka'},
-{image_url:'assets/MEITU_20261123_225555009.jpg',caption:'moment yang aku suka'}];
+{image_url:'foto1.jpg',caption:'i love you, setiap hari'},
+{image_url:'foto2.jpg'},
+{image_url:'foto3.jpg'}];
 const SONGS=[
 {t:'Panasea',a:'rumahsakit',f:'assets/rumahsakit_-_Panasea.mp3'},
 {t:'Kita ke Sana',a:'Hindia',f:'assets/hindia-kita-ke-sana.mp3'},
@@ -213,7 +213,7 @@ const SONGS=[
 {t:'Kekal',a:'Nadin Amizah',f:'assets/y2mate_com_-_Nadin_Amizah__Kekal_Official_Lyric_Video.mp3'}];
 
 let appData={
-letters:{title:"Welcome to December, My Love",body:"hai, my honey bunny sweetie Aza!\n\nwelcome to december, sayang. tau nggak? rasanya lucu juga kalau dipikir-pikir, kita baru kenal tanggal 17 november kemarin, tapi sekarang aku udah punya banyak hal kecil tentang kamu yang bikin aku seneng sendiri.\n\naku suka cara kamu perhatian, cara kamu menyayangi orang, dan cara kamu selalu berusaha mengerti. kamu tuh kadang lucu banget, sampai Ian suka bingung sendiri harus bereaksi gimana karena gemesnya kebangetan.\n\naku nggak tau akan ada berapa banyak cerita yang bakal kita punya setelah ini. tapi aku berharap desember jadi awal dari banyak hal baik buat kita.\n\nand hey, thank you for being here, Aza. i hope we get to make many more little memories together."},
+letters:{title:"Welcome to December, My Love",body:"hai, my honey bunny sweetie Aza!\n\nwelcome to december, sayang. tau nggak? rasanya lucu juga kalau dipikir-pikir, kita baru kenal tanggal 17 november kemarin, tapi sekarang aku udah punya banyak hal kecil tentang kamu yang bikin aku seneng sendiri.\n\naku suka cara kamu perhatian, cara kamu menyayangi aku, dan cara kamu selalu berusaha mengerti. kamu tuh kadang lucu banget, sampai aku suka bingung sendiri harus bereaksi gimana karena gemesnya kebangetan.\n\naku nggak tau akan ada berapa banyak cerita yang bakal kita punya setelah ini. tapi aku berharap desember jadi awal dari banyak hal baik buat kita.\n\nand hey, thank you for being here, Aza. i hope we get to make many more little memories together."},
 incoming_letters:{},memories:{},opened_envelopes:{}};
 
 const photos=()=>BASE_PHOTOS.concat(Object.values(appData.memories||{}).filter(m=>m&&m.image_url));
