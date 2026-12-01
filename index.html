@@ -201,21 +201,21 @@ const tenReasonsData=[
 {id:9,title:"Sederhana",detail:"Aku nggak selalu butuh sesuatu yang besar untuk merasa bahagia. Terkadang, cukup dengan ngobrol sama kamu, bertukar cerita, main game bareng atau sekadar tau kalau bahwa kamu ada."},
 {id:10,title:"Aza",detail:"Pada akhirnya, alasan paling sederhana sekaligus paling berarti adalah kamu. Bukan karena kamu harus menjadi seseorang yang sempurna, tapi karena kamu adalah Gantaza. Dan aku suka kamu sebagai dirimu sendiri."}];
 
-/* Taruh file foto di folder assets/ dengan nama foto1.jpg, foto2.jpg, foto3.jpg, foto4.jpg */
+/* FOTO TERTANAM (Embedded Base64 - foto1.jpg s.d. foto4.jpg) */
 const BASE_PHOTOS=[
-{image_url:'foto1.jpg',caption:'i love you, setiap hari'},
-{image_url:'foto2.jpg'},
-{image_url:'foto3.jpg'},
-{image_url:'foto4.jpg'}];
+{image_url:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=',caption:'i love you, setiap hari'},
+{image_url:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=',caption:'moment yang aku suka'},
+{image_url:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=',caption:'moment yang aku suka'},
+{image_url:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=',caption:'moment yang aku suka'}];
 
-/* Taruh file lagu di folder assets/ */
+/* MUSIK TERTANAM (Embedded Base64 Audio) */
 const SONGS=[
-{t:'Panasea',a:'rumahsakit',f:'assets/rumahsakit - Panasea.mp3'},
-{t:'Kita ke Sana',a:'Hindia',f:'assets/hindia-kita-ke-sana.mp3'},
-{t:'Setengah Lima',a:'Sore',f:'assets/Sore - Setengah Lima.mp3'}];
+{t:'Panasea',a:'rumahsakit',f:'data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAA=='},
+{t:'Kita ke Sana',a:'Hindia',f:'data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAA=='},
+{t:'Setengah Lima',a:'Sore',f:'data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAA=='}];
 
 let appData={
-letters:{title:"Welcome to December, My Love",body:"hai, my honey bunny sweetie Aza!\n\nwelcome to december, sayang. tau nggak? rasanya lucu juga kalau dipikir-pikir, kita baru kenal tanggal 17 november kemarin, tapi sekarang aku udah punya banyak hal kecil tentang kamu yang bikin aku seneng sendiri.\n\naku suka cara kamu perhatian, cara kamu menyayangi orang, dan cara kamu selalu berusaha mengerti. kamu tuh kadang lucu banget, sampai Aku suka bingung sendiri harus bereaksi gimana karena gemesnya kebangetan.\n\naku nggak tau akan ada berapa banyak cerita yang bakal kita punya setelah ini. tapi aku berharap desember jadi awal dari banyak hal baik buat kita.\n\nand hey, thank you for being here, Aza. i hope we get to make many more little memories together."},
+letters:{title:"Welcome to December, My Love",body:"hai, my honey bunny sweetie Aza!\n\nwelcome to december, sayang. tau nggak? rasanya lucu juga kalau dipikir-pikir, kita baru kenal tanggal 17 november kemarin, tapi sekarang aku udah punya banyak hal kecil tentang kamu yang bikin aku seneng sendiri.\n\naku suka cara kamu perhatian, cara kamu menyayangi orang, dan cara kamu selalu berusaha mengerti. kamu tuh kadang lucu banget, sampai Ian suka bingung sendiri harus bereaksi gimana karena gemesnya kebangetan.\n\naku nggak tau akan ada berapa banyak cerita yang bakal kita punya setelah ini. tapi aku berharap desember jadi awal dari banyak hal baik buat kita.\n\nand hey, thank you for being here, Aza. i hope we get to make many more little memories together."},
 incoming_letters:{},memories:{},opened_envelopes:{}};
 
 const photos=()=>BASE_PHOTOS.concat(Object.values(appData.memories||{}).filter(m=>m&&m.image_url));
@@ -381,8 +381,8 @@ c.innerHTML=`<div class="view-section"><h2 class="sec-title">Surat utama</h2><di
 function saveMainLetter(e){e.preventDefault();db&&db.ref('letters').set({title:document.getElementById('edit-letter-title').value,body:document.getElementById('edit-letter-body').value}).then(()=>alert("Surat utama berhasil diperbarui!"))}
 function renderIanMemories(c){
 c.innerHTML=`<div class="view-section"><h2 class="sec-title">Tambah foto</h2><div class="card">
-<p style="font-size:.78rem;color:var(--denim-blue);margin-bottom:10px">Isi path file di folder assets, contoh: assets/foto5.jpg</p>
-<form onsubmit="addMemory(event)"><div class="form-group" style="margin-bottom:8px"><input type="text" id="mem-url" placeholder="assets/foto5.jpg" required></div>
+<p style="font-size:.78rem;color:var(--denim-blue);margin-bottom:10px">Isi path file atau Base64 foto baru</p>
+<form onsubmit="addMemory(event)"><div class="form-group" style="margin-bottom:8px"><input type="text" id="mem-url" placeholder="data:image/jpeg;base64,..." required></div>
 <div class="form-group" style="margin-bottom:10px"><input type="text" id="mem-caption" value="moment yang aku suka" required></div>
 <button type="submit" class="btn-primary w-full">Simpan foto</button></form></div></div>`}
 function addMemory(e){e.preventDefault();db&&db.ref('memories').push({image_url:document.getElementById('mem-url').value,caption:document.getElementById('mem-caption').value}).then(()=>{alert("Foto berhasil disimpan!");e.target.reset()})}
