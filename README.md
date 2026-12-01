@@ -4,13 +4,6 @@ Website personal romantis eksklusif yang dirancang khusus oleh Ian untuk menyamb
 
 ---
 
-## 📂 Penamaan File & Asset
-
-- **Foto Utama:** Letakkan foto utama di folder `assets/` dengan nama file **`foto_utama.jpg`**.
-- **Musik / Audio:** Letakkan lagu utama Anda di folder `assets/` dengan nama file **`panasea.mp3`** (atau sesuaikan path URL di database).
-
----
-
 ## 🌟 Fitur Utama
 
 - **Scrapbook Editorial Layout:** Mengadopsi struktur komposisi grid berlapis ala scrapbook editorial (seperti referensi visual pilihanmu) tanpa mengubah palet warna original maupun animasi.
