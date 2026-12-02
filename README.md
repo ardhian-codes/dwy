@@ -1,179 +1,150 @@
-# December, With You
+# December, With You.
 
-**A Little World Made by Ian, for Aza.** Frontend satu `index.html` untuk GitHub Pages; backend memakai Supabase Auth, Postgres, dan Row Level Security (RLS).
+**A Little World Made by Ian, Dedicated to Aza.**
 
-## Konfigurasi awal
+Website personal untuk menyambut Desember 2026. Satu file `index.html` (HTML + CSS + JavaScript + foto + lagu) yang di-host di GitHub Pages. Backend memakai **Firebase Authentication** dan **Firebase Realtime Database**.
 
-1. Buat project di https://supabase.com/.
-2. Buka Project Settings → API.
-3. Salin Project URL dan anon/publishable key.
-4. Isi `SUPABASE_URL` dan `SUPABASE_ANON_KEY` di bagian atas script `index.html`.
-5. Jangan pernah memasukkan `service_role` key ke HTML publik.
-6. Jalankan SQL di bawah melalui Supabase → SQL Editor.
+> README ini menggantikan versi lama yang memakai Supabase. Versi Supabase tidak dipakai lagi.
 
-Login menggunakan email + password Supabase Auth, bukan password yang ditanam di JavaScript. Buat dua akun di Authentication → Users. Salin UUID masing-masing, lalu buat profil:
-```sql
-insert into public.profiles (id, username, display_name, role) values
-('UUID-IAN', 'debugK.id', 'Ian', 'ian'),
-('UUID-AZA', 'GembrotL.id', 'Aza', 'aza')
-on conflict (id) do update set username=excluded.username, display_name=excluded.display_name, role=excluded.role;
+## Isi repo
+
 ```
-Ganti UUID dengan UUID asli dari Supabase.
-
-## Database schema + RLS
-
-Jalankan SQL berikut:
-```sql
-create extension if not exists pgcrypto;
-
-create table if not exists public.profiles (
- id uuid primary key references auth.users(id) on delete cascade,
- username text unique not null,
- display_name text not null,
- role text not null check(role in ('ian','aza')),
- created_at timestamptz not null default now()
-);
-create or replace function public.current_role() returns text
-language sql stable security definer set search_path=public
-as $$ select role from public.profiles where id=auth.uid() $$;
-revoke all on function public.current_role() from public;
-grant execute on function public.current_role() to authenticated;
-
-create table if not exists public.letters (
- id uuid primary key default gen_random_uuid(),
- title text not null check(char_length(title) between 1 and 120),
- body text not null check(char_length(body) between 1 and 20000),
- is_published boolean not null default false,
- created_at timestamptz not null default now(),
- updated_at timestamptz not null default now()
-);
-create table if not exists public.incoming_letters (
- id uuid primary key default gen_random_uuid(),
- sender_id uuid not null references public.profiles(id) on delete restrict,
- subject text not null check(char_length(subject) between 1 and 100),
- body text not null check(char_length(body) between 1 and 10000),
- is_read boolean not null default false,
- created_at timestamptz not null default now()
-);
-create table if not exists public.memories (
- id uuid primary key default gen_random_uuid(), image_url text not null,
- caption text not null default '', memory_date date,
- sort_order integer not null default 0, created_at timestamptz not null default now()
-);
-create table if not exists public.songs (
- id uuid primary key default gen_random_uuid(), title text not null, artist text not null,
- cover_url text, audio_url text not null, sort_order integer not null default 0,
- created_at timestamptz not null default now()
-);
-create table if not exists public.reasons (
- id uuid primary key default gen_random_uuid(), title text not null, detail text not null,
- sort_order integer not null default 0, created_at timestamptz not null default now()
-);
-create table if not exists public.surprises (
- id uuid primary key default gen_random_uuid(), body text not null,
- is_active boolean not null default true, created_at timestamptz not null default now()
-);
-create table if not exists public.time_capsules (
- id uuid primary key default gen_random_uuid(), title text not null, body text not null,
- opens_at timestamptz not null, created_at timestamptz not null default now()
-);
-
-create index if not exists incoming_sender_idx on public.incoming_letters(sender_id,created_at desc);
-create index if not exists letters_publish_idx on public.letters(is_published,created_at desc);
-create index if not exists memories_sort_idx on public.memories(sort_order);
-create index if not exists songs_sort_idx on public.songs(sort_order);
-create index if not exists reasons_sort_idx on public.reasons(sort_order);
-create index if not exists surprises_active_idx on public.surprises(is_active);
-create index if not exists capsule_open_idx on public.time_capsules(opens_at);
-
-alter table public.profiles enable row level security;
-alter table public.letters enable row level security;
-alter table public.incoming_letters enable row level security;
-alter table public.memories enable row level security;
-alter table public.songs enable row level security;
-alter table public.reasons enable row level security;
-alter table public.surprises enable row level security;
-alter table public.time_capsules enable row level security;
-
-create policy "profile own read" on public.profiles for select to authenticated using(id=auth.uid());
-
-create policy "letters published or Ian" on public.letters for select to authenticated
-using(is_published=true or public.current_role()='ian');
-create policy "Ian manages letters" on public.letters for all to authenticated
-using(public.current_role()='ian') with check(public.current_role()='ian');
-
-create policy "Aza submits own incoming letter" on public.incoming_letters for insert to authenticated
-with check(public.current_role()='aza' and sender_id=auth.uid());
-create policy "Ian reads incoming letters" on public.incoming_letters for select to authenticated
-using(public.current_role()='ian');
-create policy "Ian updates incoming letters" on public.incoming_letters for update to authenticated
-using(public.current_role()='ian') with check(public.current_role()='ian');
-create policy "Ian deletes incoming letters" on public.incoming_letters for delete to authenticated
-using(public.current_role()='ian');
-
-create policy "authenticated read memories" on public.memories for select to authenticated using(true);
-create policy "Ian manages memories" on public.memories for all to authenticated
-using(public.current_role()='ian') with check(public.current_role()='ian');
-create policy "authenticated read songs" on public.songs for select to authenticated using(true);
-create policy "Ian manages songs" on public.songs for all to authenticated
-using(public.current_role()='ian') with check(public.current_role()='ian');
-create policy "authenticated read reasons" on public.reasons for select to authenticated using(true);
-create policy "Ian manages reasons" on public.reasons for all to authenticated
-using(public.current_role()='ian') with check(public.current_role()='ian');
-create policy "active surprises or Ian" on public.surprises for select to authenticated
-using(is_active=true or public.current_role()='ian');
-create policy "Ian manages surprises" on public.surprises for all to authenticated
-using(public.current_role()='ian') with check(public.current_role()='ian');
-
-create policy "Ian manages capsules" on public.time_capsules for all to authenticated
-using(public.current_role()='ian') with check(public.current_role()='ian');
-create policy "Aza reads opened capsules" on public.time_capsules for select to authenticated
-using(public.current_role()='aza' and now()>=opens_at);
-
-grant select on public.profiles to authenticated;
-grant select,insert,update,delete on public.letters to authenticated;
-grant select,insert,update,delete on public.incoming_letters to authenticated;
-grant select,insert,update,delete on public.memories,public.songs,public.reasons,public.surprises,public.time_capsules to authenticated;
+index.html               seluruh website (login, tampilan Aza, dashboard Ian, foto & lagu bawaan)
+database.rules.json      Rules database (WAJIB dipasang, lihat langkah 2)
+README.md                panduan ini
 ```
 
-PostgreSQL `now()` di policy time capsule memakai waktu server/database, bukan jam perangkat Aza. Aza tidak dapat membaca isi capsule sebelum `opens_at`.
+Tidak ada folder `css/` atau `js/`. Ukuran `index.html` sekitar 10 MB karena foto dan lagu ikut tertanam.
 
-## Menambahkan foto dan musik
+## Cara kerja singkat
 
-Buat bucket di Supabase Storage, misalnya `memories` dan `music`. Untuk foto pribadi, gunakan private bucket + signed URLs; starter frontend ini menggunakan URL yang dapat dibuka browser, jadi bucket public lebih sederhana tetapi URL bisa diakses siapa pun yang memilikinya. Atur MIME type dan ukuran upload dengan hati-hati.
+- **Dua akun**, dibedakan lewat UID Firebase (bukan lewat password di kode):
+  - Ian (creator): `debugk@dwy.com`
+  - Aza (penerima): `gembrotl@dwy.com`
+- **Login** bisa memakai email, atau username `debugK.id` / `GembrotL.id` (otomatis diubah menjadi `debugk@dwy.com` / `gembrotl@dwy.com`).
+- **Dua tampilan**: Aza mendapat dunia kecil bertema navy dan cream (menu bawah). Ian mendapat dashboard (menu atas yang bisa digeser).
+- **Hak akses dijaga oleh Rules database**, bukan oleh tombol yang disembunyikan di frontend.
 
-Tambahkan foto melalui Ian → Manage Memories, masukkan image URL, caption, tanggal, dan urutan. Tambahkan audio melalui Music Room. Siapkan file:
-- `lagu1.mp3` — Panasea – rumah sakit
-- `lagu2.mp3` — Kita Ke Sana – Hindia
-- `lagu3.mp3` — Setengah Lima – sore
-- `lagu4.mp3` — Kekal – Nadine Amizah
+## Setup (sekali saja)
 
-Masukkan URL audio masing-masing. Pastikan kamu memiliki izin yang diperlukan untuk mengunggah dan membagikan audio.
+### 1. Authentication
 
-## Deploy GitHub Pages
+Firebase Console → **Authentication → Sign-in method** → aktifkan **Email/Password**.
+Dua akun harus sudah ada di tab **Users**. UID di `index.html` harus sama dengan UID akun di tab itu:
 
-1. Taruh `index.html` dan `README.md` di root repository.
-2. Isi URL dan anon key Supabase pada `index.html`.
-3. Commit dan push ke GitHub.
-4. Repository → Settings → Pages → Deploy from branch → pilih branch utama dan `/ (root)`.
-5. Di Supabase → Authentication → URL Configuration, masukkan URL GitHub Pages sebagai Site URL dan Redirect URL.
+| Akun | UID |
+|---|---|
+| Ian `debugk@dwy.com` | `dYpvvLLjJAOeHGj2soY2nIf1iBG2` |
+| Aza `gembrotl@dwy.com` | `rvmycHYzPKeytXN5NOwX7e83FMB2` |
 
-## Fitur frontend yang disiapkan
+Password **tidak** ditulis di file mana pun. Atur dan simpan di Firebase Console, dan jangan membagikannya lewat chat.
 
-- Login Supabase Auth dan role profile.
-- Navigasi serta halaman Ian dan Aza yang berbeda.
-- Homepage Desember, timeline tanggal, surat utama dengan efek mengetik.
-- Galeri polaroid/lightbox, playlist play/pause/next/previous/progress.
-- Ten reasons, secret notes, mini challenge, write-back letter.
-- Inbox Ian, penanda dibaca, polling notifikasi setiap 20 detik.
-- CRUD dasar konten Ian dan editor time capsule.
-- Time capsule dibatasi oleh RLS berbasis waktu database.
+### 2. Rules database (wajib)
 
-## Yang masih perlu disiapkan sebelum website live
+Firebase Console → **Realtime Database → Rules** → tempel seluruh isi `database.rules.json` → **Publish**.
 
-- Isi kredensial project Supabase, buat akun, dan masukkan UUID ke tabel profiles.
-- Jalankan SQL dan uji RLS dengan dua akun terpisah.
-- Upload media, masukkan URL, dan tambahkan konten dari dashboard Ian.
-- Notifikasi inbox saat ini polling 20 detik, belum push realtime.
-- Upload file melalui Storage belum menjadi uploader langsung di UI; starter menerima URL file.
-- Untuk produksi, aktifkan email verification, rate limiting/anti-spam, backup, dan policy Storage khusus. Jangan menganggap starter ini sudah diaudit keamanan.
+Tanpa langkah ini database bisa terbuka untuk siapa saja (mode test) atau tertutup total. Rules ini mengatur:
+
+| Data | Ian | Aza |
+|---|---|---|
+| `letters` (surat) | baca dan tulis semua | hanya baca yang *published* |
+| `surprises` (pesan rahasia) | baca dan tulis semua | hanya baca yang *aktif* |
+| `memories`, `songs`, `reasons` | baca dan tulis | hanya baca |
+| `inbox` (surat Aza ke Ian) | baca, tandai dibaca, hapus | hanya **menulis surat baru**; tidak bisa membaca apa pun |
+| `capsule/meta` (judul, waktu buka) | baca dan tulis | baca |
+| `capsule/body` (isi surat) | baca dan tulis | baca **hanya setelah** jam server melewati `opens_at` |
+
+Dengan begitu isi time capsule tidak pernah sampai ke HP Aza sebelum waktunya, walaupun jam HP-nya diubah.
+
+### 3. Domain
+
+Firebase Console → **Authentication → Settings → Authorized domains** → pastikan `ardhian-codes.github.io` ada.
+
+### 4. Deploy ke GitHub Pages
+
+1. Taruh `index.html` (dan opsional `README.md`, `database.rules.json`) di **root** repository.
+2. Repository → **Settings → Pages** → *Deploy from a branch* → branch `main`, folder `/ (root)`.
+3. Tunggu 1 sampai 2 menit sampai deploy selesai (cek tab **Actions**), lalu buka `https://ardhian-codes.github.io/NAMA-REPO/`.
+4. Kalau tampilan tidak berubah setelah update, buka di tab Incognito atau hapus cache.
+
+Upload lewat HP: gunakan **Add file → Upload files** untuk `index.html`. Untuk file besar (10 MB) cukup stabil, tapi pastikan koneksi tidak putus.
+
+## Isi website
+
+### Sisi Aza
+
+| Menu | Isi |
+|---|---|
+| Home | foto utama, judul, kutipan, countdown ke 31 Desember 2026, pesan singkat Ian |
+| Awal | timeline: 17 Nov 2026 (The Day We Met) dan 1 Des 2026 (A New Chapter Begins) |
+| Surat | surat dari Ian dengan efek mengetik (bisa dilewati) dan tombol kembali |
+| Foto | galeri polaroid; tap untuk memperbesar; **hanya satu caption**: "i love you setiap hari" |
+| Musik | player vinyl (play, pause, next, previous, progress, durasi); tidak pernah autoplay |
+| Lainnya | Ten Reasons, Secret Corner (love note acak, tangkap hati, bintang tersembunyi), Until December Ends (time capsule), A Letter Back to Ian |
+
+Lagu bawaan: Kita ke Sana (Hindia), Setengah Lima (Sore), Panasea (rumahsakit), Kekal (Nadin Amizah). Foto bawaan: 4 foto.
+
+### Dashboard Ian
+
+Overview · Letters · Memories · Music · Reasons · Secrets · Aza's Inbox · Time Capsule · Settings
+
+- **Letters**: tambah, edit, hapus, publish/unpublish. Kalau belum ada surat yang dipublikasikan, Aza melihat surat bawaan.
+- **Memories**: upload foto dari HP (otomatis dikecilkan ke maksimal 1000 px lalu disimpan di database) atau tempel URL foto. Foto tambahan tampil setelah 4 foto bawaan, tanpa caption.
+- **Music**: tambah lagu lewat **URL** file mp3 (file audio tidak diunggah ke database).
+- **Reasons / Secrets**: tambah, edit, hapus, atur urutan lewat kolom *Urutan*. Kalau kosong, Aza melihat isi bawaan.
+- **Aza's Inbox**: baca surat, tandai dibaca/belum dibaca, hapus. Surat baru memunculkan notifikasi langsung saat dashboard terbuka.
+- **Time Capsule**: tulis surat dan atur waktu buka (bawaan: 31 Desember 2026 pukul 00.00 WIB). Sebelum disimpan, Aza hanya melihat amplop tertutup dan countdown.
+- **Settings**: ganti password (jika diminta, keluar dan login ulang dulu).
+
+## Mengelola konten
+
+| Mau apa | Caranya |
+|---|---|
+| Ganti foto/lagu **bawaan** | Perlu mengubah `index.html` (atau minta dibuatkan ulang). Media bawaan tertanam di bagian bawah file. |
+| Tambah foto | Dashboard Ian → Memories → Tambah (upload atau URL) |
+| Tambah lagu | Dashboard Ian → Music → Tambah, isi judul, artis, URL mp3 |
+| Edit surat utama | Dashboard Ian → Letters → tambah surat, centang **Publish** |
+| Tulis time capsule | Dashboard Ian → Time Capsule |
+
+**Penting untuk time capsule:** tulis isinya hanya lewat dashboard. Jangan menaruh teks capsule di `index.html`, karena siapa pun bisa membuka *view-source* dan membacanya.
+
+## Keamanan
+
+- `apiKey` Firebase di `index.html` memang publik; yang melindungi data adalah **Rules** dan Authentication, jadi langkah 2 tidak boleh dilewati.
+- Tidak ada password, service account, atau rahasia lain di kode.
+- Pembatasan akses sepenuhnya dipaksa di Rules (lihat tabel di atas); frontend hanya mengatur tampilan.
+- Foto bawaan dan lagu bawaan ada di dalam `index.html`, jadi siapa pun yang tahu alamat situs bisa mengunduh file itu. Situs ini hanya melindungi **data di database**, bukan isi HTML. Jangan menaruh materi yang benar-benar rahasia di HTML.
+- Disarankan: ganti password kedua akun jika pernah dibagikan lewat chat, dan batasi penggunaan API key di Google Cloud Console (HTTP referrer = domain GitHub Pages).
+
+## Batasan yang jujur
+
+- Ditulis dan diuji dengan **Firebase tiruan** (login, semua halaman Aza dan Ian, kirim surat, galeri, playlist). **Belum diuji langsung ke project Firebase asli**; uji dengan daftar di bawah.
+- Foto yang diunggah dari dashboard disimpan sebagai teks di Realtime Database (batas gratis 1 GB, dan semuanya dimuat bersamaan), jadi cocok untuk puluhan foto, bukan ratusan.
+- Audio tambahan hanya lewat URL; Firebase Storage tidak dipakai karena memerlukan paket berbayar.
+- Nama lagu bawaan ditulis manual; ubah di `EMBED_SONGS` di `index.html` jika perlu.
+- Belum ada pembatasan jumlah surat dari Aza (anti-spam), verifikasi email, atau backup otomatis.
+
+## Daftar uji setelah deploy
+
+1. Login Ian → masuk dashboard. Login Aza → masuk tampilan Aza.
+2. Password salah → muncul pesan "belum cocok".
+3. Ian publish surat → muncul di menu Surat milik Aza. Unpublish → kembali ke surat bawaan.
+4. Aza kirim surat → konfirmasi terkirim; di dashboard Ian muncul notifikasi dan badge belum dibaca.
+5. Login Aza, buka console browser lalu coba baca `inbox` → harus **Permission denied**.
+6. Time capsule: sebelum waktu buka hanya amplop dan countdown; ubah jam HP Aza → isi tetap tidak terbuka.
+7. Buka di HP Android: tidak ada scroll horizontal; musik hanya bunyi setelah tombol play ditekan.
+
+## Troubleshooting
+
+| Gejala | Kemungkinan penyebab |
+|---|---|
+| "Permission denied" di mana-mana | Rules belum di-publish, atau UID di Rules berbeda dengan UID akun |
+| "Akun ini tidak punya akses" | UID di `index.html` (`IAN_UID` / `AZA_UID`) tidak cocok dengan akun yang login |
+| Login gagal terus | Email/Password belum diaktifkan, atau domain belum masuk Authorized domains |
+| Tampilan polos / error | File `index.html` tidak lengkap terupload; unggah ulang dan buka di Incognito |
+| Lagu tidak bunyi | Browser menahan pemutaran; tekan tombol play sekali lagi |
+| Countdown time capsule aneh | Periksa waktu buka di dashboard Ian → Time Capsule |
+
+---
+
+*A whole little December, made by Ian. For Aza. ♡*
