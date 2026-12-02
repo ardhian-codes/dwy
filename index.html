@@ -162,20 +162,31 @@ const USERS = {
   aza: { username: 'GembrotL.id', password: 'iloveyouian', name: 'Aza', role: 'Gantaza — Ian’s favorite person', partner: 'Ian' }
 };
 
+
 function handleLogin(e) {
   e.preventDefault();
+
   const u = document.getElementById('username').value.trim().toLowerCase();
-  const p = document.getElementById('password').value.trim();
+  const p = document.getElementById('password').value;
   const err = document.getElementById('auth-error');
-  if (USERS[u] && p.length > 0) {
-    currentUser = USERS[u];
+
+  // Cari akun berdasarkan username
+  const account = Object.values(USERS).find(user =>
+    user.username.toLowerCase() === u
+  );
+
+  // Validasi username dan password
+  if (account && account.password === p) {
+    currentUser = account;
     LS.set('dw_user', currentUser);
+
     err.textContent = '';
     initApp();
   } else {
-    err.textContent = 'Username gunakan "debugK.id" atau "GembrotL.id" ya.';
+    err.textContent = 'Username atau password salah. Coba periksa kembali ya.';
   }
 }
+
 
 function logout() {
   if (lettersRef) lettersRef.off();
